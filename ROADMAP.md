@@ -13,7 +13,9 @@ These settle questions the roadmap left open. Where they differ from the text be
 - **Turn-based rounds:** each tick waits for the player to press Next. A timed mode may come later.
 - **Prices move in 0.5 steps.** A valid quote has `bid < ask`, `ask − bid ≤ maxWidth`, both prices a multiple of 0.5, and `1 ≤ size ≤ position limit`.
 - **A trader takes your full quoted size.** If that trade would break the position limit, that side of your quote is switched off until your position comes back.
-- **Reveal schedule:** each market has a number of reveal `steps`, and each difficulty sets `ticksPerReveal`. Dice and cards reveal 1 per step. The 10 coin flips reveal 2 per step.
+- **Reveal schedule:** each market has a `revealSchedule` (how many items are visible after each reveal step), and each difficulty sets `ticksPerReveal`. The last item is only revealed at settlement, because trading after everything is known would be pointless. Dice sum and cards: 1 per step (2 steps). Coins: 3 per step (3 steps). Sixes: 2 per step (2 steps). Product: the first die (1 step).
+- **Fair value comes from exact distributions:** each market returns the exact distribution of its settlement value given what has been revealed. Fair value and standard deviation are its moments, which the "How to price this" explainer can also draw.
+- **Independent random streams:** the hidden outcome and each tick's trader use their own seeded streams, so the player's quotes never change the dice or which traders arrive. Grading against the reference bot on the same seed stays fair.
 - **Informed-trader test:** "never trades when the quote holds the true value with room to spare" is only true when `sigma = 0`. With `sigma > 0`, the test checks that the trade rate matches the normal-tail probability.
 - **Grades (Phase 5) are judged against a reference bot.** The bot quotes `fair ± k·stdDev` and leans against its position on the same seed. It is also checked to have positive mean P&L on Easy and Medium, so the game stays winnable.
 - **The daily-challenge seed** comes from the UTC date, so everyone gets the same rounds.
@@ -121,22 +123,22 @@ make-a-market/
 Check off items as you go. Each phase ends with something that works.
 
 ### Phase 0: Setup (about 1 hour)
-- [ ] Create a GitHub repo named `make-a-market` and clone it in VS Code
-- [ ] `npm create vite@latest .` and choose **Vanilla** (JavaScript or TypeScript)
-- [ ] `npm i -D vitest` and add `"test": "vitest"` to `package.json`
-- [ ] Add a GitHub Actions workflow that deploys to Pages on every push to `main`
-- [ ] Write a README stub with the title, a one-line pitch and a "Play it" link
+- [x] Create a GitHub repo named `make-a-market` and clone it in VS Code
+- [x] `npm create vite@latest .` and choose **Vanilla** (JavaScript or TypeScript)
+- [x] `npm i -D vitest` and add `"test": "vitest"` to `package.json`
+- [x] Add a GitHub Actions workflow that deploys to Pages on every push to `main`
+- [x] Write a README stub with the title, a one-line pitch and a "Play it" link
 
 **Done when:** a "Hello" page is live at `https://<you>.github.io/make-a-market/`.
 
 ### Phase 1: Game engine (no UI)
-- [ ] `rng.js`: a seeded random number generator (for example mulberry32), so the same seed always gives the same game
-- [ ] `markets.js`: every market has `generate(rng)`, `reveal(step)`, `fairValue(revealed)`, `stdDev(revealed)` and `settle()`
-- [ ] Implement the 5 MVP markets from the table above
-- [ ] Tests:
-  - [ ] Each market's fair value matches the formula
-  - [ ] Simulate 100,000 rounds and check that the average outcome is close to the fair value
-  - [ ] Fair value updates correctly after each reveal
+- [x] `rng.js`: a seeded random number generator (for example mulberry32), so the same seed always gives the same game
+- [x] `markets.js`: every market has `generate(rng)`, `reveal(step)`, `fairValue(revealed)`, `stdDev(revealed)` and `settle()`
+- [x] Implement the 5 MVP markets from the table above
+- [x] Tests:
+  - [x] Each market's fair value matches the formula
+  - [x] Simulate 100,000 rounds and check that the average outcome is close to the fair value
+  - [x] Fair value updates correctly after each reveal
 
 **Done when:** `npm test` passes and the simulated averages match the math.
 
