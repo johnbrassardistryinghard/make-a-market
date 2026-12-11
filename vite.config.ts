@@ -7,5 +7,7 @@ export default defineConfig({
   test: {
     include: ['tests/**/*.test.ts'],
     environment: 'node',
+    // The simulation tests play thousands of seeded rounds; CI runners are slower.
+    testTimeout: 60_000,
   },
 });

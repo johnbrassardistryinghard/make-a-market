@@ -27,6 +27,11 @@ export interface MarketDef {
   readonly description: string;
   readonly itemCount: number;
   /**
+   * Widest allowed quote (ask − bid). Sized to about 1.35 × the starting standard
+   * deviation (at least 2), so wide-outcome markets can be quoted wide.
+   */
+  readonly maxWidth: number;
+  /**
    * How many items are visible after each reveal step (cumulative). Its length is
    * the number of reveal steps. The rest are only revealed at settlement.
    */
@@ -60,6 +65,7 @@ export const diceSum: MarketDef = {
   name: 'Sum of 3 dice',
   description: 'Three dice are rolled. The market settles at their total.',
   itemCount: 3,
+  maxWidth: 4,
   revealSchedule: [1, 2],
   generate: (rng) => rollDice(rng, 3),
   distribution: (revealed) => shift(sumOf(dieDist, 3 - revealed.length), sum(revealed)),
@@ -73,6 +79,7 @@ export const coinHeads: MarketDef = {
   name: 'Heads in 10 flips',
   description: 'A fair coin is flipped 10 times. The market settles at the number of heads.',
   itemCount: 10,
+  maxWidth: 2,
   revealSchedule: [3, 6, 9],
   generate: (rng) => Array.from({ length: 10 }, () => (rng.next() < 0.5 ? 1 : 0)),
   distribution: (revealed) => shift(sumOf(bernoulli(0.5), 10 - revealed.length), sum(revealed)),
@@ -86,6 +93,7 @@ export const sixes: MarketDef = {
   name: 'Sixes in 6 rolls',
   description: 'A die is rolled 6 times. The market settles at the number of sixes.',
   itemCount: 6,
+  maxWidth: 2,
   revealSchedule: [2, 4],
   generate: (rng) => rollDice(rng, 6),
   distribution: (revealed) =>
@@ -103,6 +111,7 @@ export const diceProduct: MarketDef = {
   name: 'Product of 2 dice',
   description: 'Two dice are rolled. The market settles at the first times the second.',
   itemCount: 2,
+  maxWidth: 12,
   revealSchedule: [1],
   generate: (rng) => rollDice(rng, 2),
   distribution: (revealed) => {
@@ -135,6 +144,7 @@ export const highCard: MarketDef = {
   description:
     'Three cards are drawn from a 52-card deck without replacement. The market settles at the highest rank (J = 11, Q = 12, K = 13, A = 14).',
   itemCount: 3,
+  maxWidth: 3.5,
   revealSchedule: [1, 2],
   generate: (rng) => {
     const deck = Array.from({ length: 52 }, (_, i) => i);

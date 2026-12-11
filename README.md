@@ -14,6 +14,7 @@ npm run dev        # local site
 npm test           # Vitest in watch mode
 npm run typecheck
 npm run sim        # play one round in the terminal with the reference bot
+npm run calibrate  # reference-bot P&L for every market and difficulty
 ```
 
 The game engine in `src/engine/` is pure TypeScript with no browser code. The UI only draws the engine's state.

@@ -10,7 +10,8 @@
     "test": "vitest",
     "test:run": "vitest run",
     "typecheck": "tsc --noEmit",
-    "sim": "vite-node scripts/play.ts"
+    "sim": "vite-node scripts/play.ts",
+    "calibrate": "vite-node scripts/calibrate.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

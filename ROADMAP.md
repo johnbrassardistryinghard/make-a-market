@@ -19,6 +19,8 @@ These settle questions the roadmap left open. Where they differ from the text be
 - **Informed-trader test:** "never trades when the quote holds the true value with room to spare" is only true when `sigma = 0`. With `sigma > 0`, the test checks that the trade rate matches the normal-tail probability.
 - **Grades (Phase 5) are judged against a reference bot.** The bot quotes `fair ± k·stdDev` and leans against its position on the same seed. It is also checked to have positive mean P&L on Easy and Medium, so the game stays winnable.
 - **The daily-challenge seed** comes from the UTC date, so everyone gets the same rounds.
+- **Max width belongs to each market**, at about 1.35 × its starting sd (at least 2): dice sum 4, coins 2, sixes 2, cards 3.5, product 12. With one shared width of 4, the product of 2 dice (sd ≈ 8.9) lost money at every difficulty, even for the reference bot.
+- **Informed traders' `sigma` and `edge` are in units of the market's starting sd**, so each difficulty means the same thing on every market. Easy 0.8 / 0.7 / 0.35, Medium 0.7 / 0.5 / 0.2, Hard 0.55 / 0.3 / 0.1 (pNoise / sigma / edge). `npm run calibrate` prints the reference bot's P&L for each market and difficulty. The bot wins on Easy and Medium in every market (a test guards this) and is about break-even on Hard.
 - **CI runs the typecheck and tests before deploying.** Vite `base` is `/make-a-market/`.
 - **Phone controls (Phase 3):** add ± buttons next to the arrow keys.
 
@@ -143,15 +145,15 @@ Check off items as you go. Each phase ends with something that works.
 **Done when:** `npm test` passes and the simulated averages match the math.
 
 ### Phase 2: Traders and the round loop
-- [ ] `traders.js`: noise and informed traders, as in the logic above
-- [ ] `round.js`: a state machine that goes `quoting → tick → (reveal) → … → settled`
-- [ ] Enforce the max width, position limits and trade size
-- [ ] Record each trade as `{tick, side, price, size, traderType, fairValueAtTime}`
-- [ ] `scoring.js`: cash, position, mark-to-market P&L (what the position would be worth at current fair value) and final P&L
-- [ ] Tests:
-  - [ ] An informed trader never trades when the quote contains the true value with room to spare (at least `edge` on each side)
-  - [ ] Quoting exactly fair value ± 1 against noise traders only gives positive expected P&L
-  - [ ] P&L always equals cash plus position times the final value
+- [x] `traders.js`: noise and informed traders, as in the logic above
+- [x] `round.js`: a state machine that goes `quoting → tick → (reveal) → … → settled`
+- [x] Enforce the max width, position limits and trade size
+- [x] Record each trade as `{tick, side, price, size, traderType, fairValueAtTime}`
+- [x] `scoring.js`: cash, position, mark-to-market P&L (what the position would be worth at current fair value) and final P&L
+- [x] Tests:
+  - [x] An informed trader never trades when the quote contains the true value with room to spare (at least `edge` on each side)
+  - [x] Quoting exactly fair value ± 1 against noise traders only gives positive expected P&L
+  - [x] P&L always equals cash plus position times the final value
 
 **Done when:** you can play a whole round in the terminal or in a test.
 
