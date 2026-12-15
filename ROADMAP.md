@@ -158,12 +158,19 @@ Check off items as you go. Each phase ends with something that works.
 **Done when:** you can play a whole round in the terminal or in a test.
 
 ### Phase 3: Playable UI (MVP)
-- [ ] Market card: the market's name, what has been revealed so far and the tick count
-- [ ] Quote panel: bid and ask inputs, a size input, a **Quote** button, and a width warning
-- [ ] Trade log, with traders shown as anonymous "Trader #7" during play
-- [ ] Position meter running from −limit to +limit, plus live P&L
-- [ ] Settlement screen: the true value, final P&L and a **Play again** button
-- [ ] Keyboard shortcuts: arrow keys move the quote, and `Enter` submits it
+- [x] Market card: the market's name, what has been revealed so far and the tick count
+- [x] Quote panel: bid and ask inputs, a size input, a **Quote** button, and a width warning
+- [x] Trade log, with traders shown as anonymous "Trader #7" during play
+- [x] Position meter running from −limit to +limit, plus live P&L
+- [x] Settlement screen: the true value, final P&L and a **Play again** button
+- [x] Keyboard shortcuts: arrow keys move the quote, and `Enter` submits it
+
+Notes on how Phase 3 was built (change any of these if you disagree):
+- Quoting and playing a tick are one button, **Next tick**, which sends the quote in the boxes and plays the next trader. The ± buttons sit beside each box for phones; ↑/↓ move the whole quote and ←/→ narrow or widen it.
+- The first quote of a round starts at the middle of the range of possible outcomes, not at fair value, so the player still has to price it (sixes and the product of 2 dice start far off).
+- Live P&L is marked at the player's own quote midpoint, because fair value stays hidden until Phase 4's "Show fair value" toggle.
+- The settlement screen also shows the reference bot's P&L on the same seed, and the P&L split into random and informed traders. Letter grades still wait for Phase 5.
+- Page logic that can be tested without a browser lives in `src/ui/format.ts`, `src/ui/quoteDraft.ts` and `src/ui/view.ts` (tested in `tests/ui.test.ts`). `src/ui/app.ts` only draws.
 
 **Done when:** a friend can play a round without you explaining anything.
 
